@@ -95,6 +95,8 @@ function layout({ title, description, canonical, body, head = '', depth = 0, ima
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
+${/^G-[A-Z0-9]+$/.test(config.gaId || '') ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${config.gaId}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${config.gaId}');</script>` : ''}
 ${config.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(String(config.googleSiteVerification).replace(/^.*content=["']?([^"' >]+).*$/s, '$1'))}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
@@ -112,6 +114,7 @@ ${head}
 ${body}
 <footer class="site-foot"><div class="wrap">
   ${config.homepage ? `<a href="${esc(config.homepage)}" target="_blank" rel="noopener">${esc(config.displayName || config.orgName)}</a>` : esc(config.displayName || config.orgName)}${config.hqAddress ? '　' + (config.hqPostalCode ? '〒' + esc(config.hqPostalCode) + ' ' : '') + esc(config.hqAddress) : ''}　TEL ${esc(config.phone)}
+  ${/^G-[A-Z0-9]+$/.test(config.gaId || '') ? '<br><small>このサイトでは、閲覧状況の把握のために Google アナリティクスを使用しています（個人を特定する情報は集めていません）。</small>' : ''}
 </div></footer>
 </body>
 </html>`;

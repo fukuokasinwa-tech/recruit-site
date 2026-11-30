@@ -94,6 +94,7 @@
           if (!res || !res.ok) throw new Error((res && res.error) || 'error');
           [].forEach.call(f.querySelectorAll('input:not([type=hidden]), select, textarea, button[type=submit], .cand, label, .mf-place, p.muted'), function (x) { x.hidden = true; x.style.display = 'none'; });
           f.querySelector('.mf-done').hidden = false;
+          if (window.gtag) gtag('event', 'generate_lead', { form_type: '応募', job_title: el.job.value, place: el.place.value });
           f.querySelector('.mf-done').scrollIntoView({ block: 'center', behavior: 'smooth' });
         })
         .catch(function () {
@@ -184,6 +185,7 @@
           if (!res || !res.ok) throw new Error('error');
           [].forEach.call(f.children, function (x) { if (!x.classList.contains('mf-done')) x.style.display = 'none'; });
           f.querySelector('.mf-done').hidden = false;
+          if (window.gtag) gtag('event', 'generate_lead', { form_type: 'お問い合わせ（' + kind() + '）', place: el.place.value });
         })
         .catch(function () {
           btn.disabled = false; btn.textContent = '問い合わせを送る';

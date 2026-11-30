@@ -64,6 +64,11 @@
 - 見学・質問のお問い合わせフォーム（`config.inquiry`）：`"auto"` の時は、応募受付の版が `inquiryMinVersion` 以上なら自動で表示。記録先はスプレッドシートの「問い合わせ一覧」シート。見学の希望日時は第1〜第3希望（第1は必須）で、1つの文字列にまとめて送る（Apps Script の変更不要）。
 - 面接の時間帯・休みの曜日・当日の持ち物は `config.interview`（start / end / step / closedDays / note / bring）で設定。持ち物（現在：履歴書）は応募欄・完了画面・印刷用求人票・応募者への確認メールに表示（確認メールへはサイトから送るので、変更時に Apps Script の更新は不要）。
 
+## 閲覧状況の把握（Search Console・Google アナリティクス）
+- `config.gaId`（G-XXXXXXXXXX）を入れると全ページに Google アナリティクスを読み込み、ページ下に利用の一文を表示。空なら何も入れない。
+- 応募・問い合わせの送信成功時に GA イベント `generate_lead`（form_type／job_title／place）を送る。
+- まとめて見る場所は Looker Studio のレポート（ユーザーが作成・所有。Search Console と GA4 をデータソースに追加。毎週メール配信を設定）。こちらからは API の権限がないため直接は読めない。
+
 ## 連絡先（data/config.json）
 - 採用担当：伊藤 / TEL 090-9574-2762（平日・土曜 9:00〜17:00）/ 応募メール fsg.itoh@fukusokyo.jp
 - 面接・見学の時間の選択肢：9:00〜16:30（15分ごと）、日曜休み
