@@ -65,7 +65,7 @@
 - 面接の時間帯・休みの曜日・当日の持ち物は `config.interview`（start / end / step / closedDays / note / bring）で設定。持ち物（現在：履歴書）は応募欄・完了画面・印刷用求人票・応募者への確認メールに表示（確認メールへはサイトから送るので、変更時に Apps Script の更新は不要）。
 
 ## 閲覧状況の把握（Search Console・Google アナリティクス）
-- `config.gaId`（G-XXXXXXXXXX）を入れると全ページに Google アナリティクスを読み込み、ページ下に利用の一文を表示。空なら何も入れない。
+- `config.gaId`（現在：G-LNPJ4ZSG0Z、GA4プロパティ「採用サイト」）を入れると全ページに Google アナリティクスを読み込み、ページ下に利用の一文を表示。空なら何も入れない。
 - 応募・問い合わせの送信成功時に GA イベント `generate_lead`（form_type／job_title／place）を送る。
 - まとめて見る場所は Looker Studio のレポート（ユーザーが作成・所有。Search Console と GA4 をデータソースに追加。毎週メール配信を設定）。こちらからは API の権限がないため直接は読めない。
 
